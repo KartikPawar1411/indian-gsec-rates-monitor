@@ -123,7 +123,7 @@ K.deck(ROOT / "design" / "slides", f"Indian G-Sec Rates Monitor - {DMY(asof)}", 
 kp = [("Repo", f"{f2(mtoday['repo'])}%", "policy rate"), ("TREPS", f"{float(mtoday['TREPS (CCIL)']):.4f}%", f"{sbp(mtoday['TREPS (CCIL) − repo (bp)'])} vs repo"),
       ("10y par", f"{f3(sh['par_10y_pct'])}%", f"day on day {dod('par_10y_pct')}"), ("2s10s", f"{float(sh['slope_2s10s_bp']):+.1f} bp", "par curve slope"),
       ("5y5y fwd", f"{f3(sh['fwd_5y5y_pct'])}%", "continuously compounded")]
-onepager = {"page_title": "G-Sec rates one-pager", "h": 1220, "board": "Rates one-pager", "eyebrow": "Rates monitor · CCIL, RBI, NSE",
+onepager = {"page_title": "G-Sec rates one-pager", "h": 780, "board": "Rates one-pager", "eyebrow": "Rates monitor · CCIL, RBI, NSE",
             "title": f"10-year G-Sec {f3(sh['par_10y_pct'])}%, curve {float(sh['slope_2s10s_bp']):+.0f} bp steep",
             "subline": f"Data to {asof} · official sources · measured, not forecast",
             "rec_title": "Reading the data", "rec_lines": [("Curve:", "CCIL's NSS model, not a quote"), ("Carry:", "unchanged-curve arithmetic")],
@@ -135,7 +135,7 @@ onepager = {"page_title": "G-Sec rates one-pager", "h": 1220, "board": "Rates on
             "boxes": [("Sources", "CCIL NSS curve, tenor yields and money market; RBI policy rates and MMO; NSE G-Sec indices"),
                       ("Caveats", "Short snapshot history; residuals mix relative value with model and maturity-year error")],
             "foot": FOOT}
-dash = {"page_title": "G-Sec rates dashboard concept", "h": 1400, "board": "Rates dashboard concept", "brand": "Indian G-Sec Rates Monitor", "tag": "Official data",
+dash = {"page_title": "G-Sec rates dashboard concept", "h": 1070, "board": "Rates dashboard concept", "brand": "Indian G-Sec Rates Monitor", "tag": "Official data",
         "toggles": ["Curve", "Money market", "Indices"], "toggle_label": "View",
         "nav": ["Overview", "Policy corridor", "Money market", "Par curve", "Forwards", "Market vs curve", "Carry and roll", "Indices", "MPC events", "Data health"],
         "side_note": ("Coverage", f"{len(shape)} curve dates", f"NSE G-Sec indices: {rows('gsec_stats.csv')[0]['n_obs']} sessions"),
