@@ -13,7 +13,7 @@
 | Market vs model | CCIL tenor-wise YTMs minus curve-implied yields (bp) | CCIL tenor-wise yields + NSS |
 | G-Sec performance | Total-return index levels, period returns, 63-day vol, drawdown by maturity bucket | NSE G-Sec indices |
 
-**Why it matters.** The overnight rate's position in the LAF corridor shows how RBI is
+The overnight rate's position in the LAF corridor shows how RBI is
 managing liquidity, the operating target of monetary policy. The curve's level, slope and
 forwards show what the market prices for future policy and term premia. Residuals to the
 fitted curve and SDL spreads are the starting point of relative-value analysis.
