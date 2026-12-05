@@ -13,7 +13,7 @@ Operations (snapshot feeds: history accumulates per run); NSE G-Sec indices for
 * (27-Nov) Repo 5.50% (SDF 5.25%, MSF 5.75%). CCIL TREPS weighted
   average 5.7312% (+23.1 bp vs repo); call money
   5.7379% (+23.8 bp).
-* On 27-Nov overnight rates cleared above repo and RBI was a net absorber of ₹nan crore through the LAF, while ₹nan crore was still parked in the SDF and durable liquidity was in surplus of ₹702,107 crore (as of 31-Oct). Overnight tightness alongside a durable surplus points to uneven distribution of liquidity across banks rather than a structural deficit (single-day observation, not a regime call).
+* On 27-Nov overnight rates cleared above repo; RBI was a net injector of ₹47,641 crore through the LAF (as of 26-Nov), while ₹142,009 crore was parked in the SDF and durable liquidity was in surplus of ₹702,107 crore (as of 31-Oct). Overnight tightness alongside a durable surplus points to uneven distribution of liquidity across banks rather than a structural deficit (single-day observation, not a regime call).
 * Repo basis for 27-Nov: RBI homepage (observed).
 
 ## Curve

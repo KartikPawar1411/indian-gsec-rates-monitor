@@ -7,6 +7,7 @@ liquidity"), never written free-hand around numbers.
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -56,6 +57,56 @@ def _write_note(settings: Settings, text: str) -> None:
     (settings.repo_root / "reports" / "RESEARCH_NOTE.md").write_text(text, encoding="utf-8")
     docs = text.replace("](charts/", "](../reports/charts/")
     (settings.repo_root / "docs" / "RESEARCH_NOTE.md").write_text(docs, encoding="utf-8")
+
+
+def liquidity_text(mm: pd.DataFrame, rdate: date, above: bool) -> str:
+    """One-sentence liquidity read for the research note.
+
+    LAF/SDF amounts publish on their own calendar, so they come from the latest day that has
+    them (dated if it differs from the rate date); sign convention: net LAF > 0 = RBI injected.
+    """
+    laf_rows = mm.dropna(subset=["net_laf_inr_cr"]) if "net_laf_inr_cr" in mm else mm.iloc[0:0]
+    laf = float(laf_rows["net_laf_inr_cr"].iloc[-1]) if len(laf_rows) else np.nan
+    sdf_amt = (
+        float(laf_rows["sdf_inr_cr"].iloc[-1]) if len(laf_rows) and "sdf_inr_cr" in mm else np.nan
+    )
+    laf_date = pd.Timestamp(laf_rows.index[-1]).date() if len(laf_rows) else None
+    laf_asof = f" (as of {laf_date:%d-%b})" if laf_date and laf_date != rdate else ""
+    dur = (
+        mm["durable_liquidity_inr_cr"].dropna()
+        if "durable_liquidity_inr_cr" in mm
+        else pd.Series(dtype=float)
+    )
+    return (
+        f"On {rdate:%d-%b} overnight rates cleared {'above' if above else 'below'} repo"
+        + (
+            f"; RBI was a net {'injector' if laf > 0 else 'absorber'} of ₹{abs(laf):,.0f} crore "
+            f"through the LAF{laf_asof}"
+            + (
+                f", while ₹{sdf_amt:,.0f} crore was parked in the SDF"
+                if np.isfinite(sdf_amt)
+                else ""
+            )
+            if np.isfinite(laf)
+            else ""
+        )
+        + (
+            f" and durable liquidity was in {'surplus' if dur.iloc[-1] > 0 else 'deficit'} of "
+            f"₹{abs(dur.iloc[-1]):,.0f} crore (as of {pd.Timestamp(dur.index[-1]):%d-%b})"
+            if len(dur)
+            else ""
+        )
+        + ". "
+        + (
+            "Overnight tightness alongside a durable surplus points to uneven distribution of "
+            "liquidity across banks rather than a structural deficit"
+            if above and len(dur) and dur.iloc[-1] > 0
+            else "Rates below repo with RBI absorbing are consistent with surplus liquidity"
+            if not above and laf < 0
+            else "The signals are mixed"
+        )
+        + " (single-day observation, not a regime call)."
+    )
 
 
 # =============================================================================== rates
@@ -116,35 +167,8 @@ def rates(settings: Settings, store: MarketStore, d: dict[str, pd.DataFrame]) ->
     repo = float(mml.get("repo_in_force", np.nan))
     treps = float(mml.get("TREPS (CCIL)", np.nan))
     call = float(mml.get("Call (CCIL)", np.nan))
-    laf = float(mml.get("net_laf_inr_cr", np.nan))
-    sdf_amt = float(mml.get("sdf_inr_cr", np.nan))
-    dur = (
-        mm["durable_liquidity_inr_cr"].dropna()
-        if "durable_liquidity_inr_cr" in mm
-        else pd.Series(dtype=float)
-    )
     above = treps > repo
-    liq_text = (
-        f"On {rdate:%d-%b} overnight rates cleared {'above' if above else 'below'} repo and RBI was a net "
-        f"{'injector' if laf > 0 else 'absorber'} of ₹{laf:,.0f} crore through the LAF, while "
-        f"₹{sdf_amt:,.0f} crore was still parked in the SDF"
-        + (
-            f" and durable liquidity was in surplus of ₹{dur.iloc[-1]:,.0f} crore (as of "
-            f"{pd.Timestamp(dur.index[-1]):%d-%b})"
-            if len(dur)
-            else ""
-        )
-        + ". "
-        + (
-            "Overnight tightness alongside a durable surplus points to uneven distribution of "
-            "liquidity across banks rather than a structural deficit"
-            if above and len(dur) and dur.iloc[-1] > 0
-            else "Rates below repo with RBI absorbing are consistent with surplus liquidity"
-            if not above and laf < 0
-            else "The signals are mixed"
-        )
-        + " (single-day observation, not a regime call)."
-    )
+    liq_text = liquidity_text(mm, rdate, above)
     tb = lm[lm["instrument_class"] == "TBILL"]
     gs = lm[lm["instrument_class"] == "GSEC"]
     sdl = lm[lm["instrument_class"] == "SDL"]
