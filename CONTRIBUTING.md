@@ -1,6 +1,6 @@
-# CLAUDE.md — indian-gsec-rates-monitor
+# Contributing to indian-gsec-rates-monitor
 
-Permanent rules for anyone (human or agent) changing this repository.
+Permanent rules for anyone changing this repository.
 
 ## What this is
 RBI policy corridor, INR overnight money market and the CCIL G-Sec curve, built only on official public data. Single Python package `src/gsec_monitor`; dashboard `app.py`; CLI in `scripts/`.
