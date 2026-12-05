@@ -1,0 +1,51 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T12:45:08Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Indian G-Sec Rates Monitor - 27 Nov 2026",
+ "order": [
+  "cover",
+  "money",
+  "curve",
+  "carry",
+  "residuals",
+  "indices",
+  "mpc",
+  "method"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Money market",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Curve and carry",
+   "start": "curve"
+  },
+  "s3": {
+   "description": "Relative value and indices",
+   "start": "residuals"
+  },
+  "s4": {
+   "description": "Policy and method",
+   "start": "mpc"
+  }
+ },
+ "faces": {
+  "plex": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}
