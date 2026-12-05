@@ -89,7 +89,7 @@ slides = [
                ("TREPS, CCIL", f"{float(mtoday['TREPS (CCIL)']):.4f}%", f"{sbp(mtoday['TREPS (CCIL) − repo (bp)'])} vs repo"),
                ("Call money, CCIL", f"{float(mtoday['Call (CCIL)']):.4f}%", f"{sbp(mtoday['Call (CCIL) − repo (bp)'])} vs repo"),
                ("Durable liquidity", f"₹{float(durable['durable_liquidity_inr_cr']):,.0f} cr", f"surplus, as of {DMY(durable['observation_date'])}")],
-     "points": ["Overnight tightness alongside a durable surplus points to uneven distribution of liquidity across banks (single-day observation, not a regime call).",
+     "points": ["Overnight tightness alongside a durable surplus points to uneven distribution of liquidity across banks. This rests on a single day's data.",
                 f"Repo basis for {DMY(asof)}: {mtoday['repo_basis']}."]},
     {"type": "kpi", "id": "curve", "eyebrow": "CCIL NSS par curve", "title": f"The curve slopes up: 2s10s {float(sh['slope_2s10s_bp']):+.1f} bp",
      "cards": [("2-year par", f"{f3(sh['par_2y_pct'])}%", f"day on day {dod('par_2y_pct')}"),

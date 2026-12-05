@@ -49,7 +49,7 @@ benchmark bonds, and continuous compounding fits best."
 
 * *Why is the curve 30–50 bp below T-Bills?* Likely because the fit is weighted to bonds.
   T-Bills have their own supply (weekly auctions, cash management bills) and demand (MMFs,
-  banks for SLR). Basis differences add a few bp. I flag it rather than "correcting" it.
+  banks for SLR). Basis differences add a few bp. I flag it and leave the data as published.
 * *How would you build your own curve?* Bootstrap or NSS-fit to NDS-OM traded prices with
   liquidity weights, constrained to T-Bills at the short end, and cross-check against MIBOR-OIS.
 * *What would PCA tell you here?* About 85–90 % of daily variance in level, 5–10 % slope,

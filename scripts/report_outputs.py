@@ -105,7 +105,7 @@ def liquidity_text(mm: pd.DataFrame, rdate: date, above: bool) -> str:
             if not above and laf < 0
             else "The signals are mixed"
         )
-        + " (single-day observation, not a regime call)."
+        + ". This rests on a single day's data."
     )
 
 
